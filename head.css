@@ -1,0 +1,123 @@
+@charset "UTF-8";
+/* 小齋道場 綱島支部 — 共通スタイル。色はポスターと同じイメージカラー（marketing/イメージカラー.md） */
+:root {
+  --navy: #002D5C;      /* 道場の紺：ヘッダー・帯・見出し */
+  --navy-deep: #001F40; /* 紺（濃）：メニューのボタン */
+  --red: #E60012;       /* 筆の赤：申し込みボタン・強調 */
+  --red-dark: #B8000E;  /* 赤（押したとき） */
+  --blue: #0A5FB8;      /* 筆の青：アクセント・リンク */
+  --ink: #1A1F26;       /* 墨：本文の文字 */
+  --mist: #EEF3F9;      /* 薄い青：区切りの背景 */
+  --white: #FFFFFF;
+}
+* { box-sizing: border-box; }
+html { font-size: 16px; }
+body {
+  margin: 0;
+  background-color: var(--white);
+  color: var(--ink);
+  font-family: "Hiragino Kaku Gothic Pro", "BIZ UDPGothic", "Yu Gothic", Meiryo, sans-serif;
+  line-height: 1.8;
+}
+a { color: var(--blue); }
+.ph { background: #fff3a8; color: var(--ink); padding: 0 .2em; border-bottom: 2px dashed #c9a400; }
+
+/* ヘッダー */
+.header {
+  display: flex; justify-content: space-between; align-items: center; gap: 15px;
+  background-color: var(--navy); color: #fff; padding: 12px 20px;
+}
+.header .title a { color: #fff; text-decoration: none; font-weight: 700; font-size: clamp(1.2rem, 2.4vw, 1.8rem); }
+.header .sub { display: block; color: #9cc3ef; font-size: .8rem; letter-spacing: .25em; }
+.header .lang {
+  color: #fff; text-decoration: none; border: 1px solid rgba(255,255,255,.5); border-radius: 20px;
+  padding: 4px 14px; font-size: .9rem; white-space: nowrap;
+}
+.header .lang:hover { background: var(--navy-deep); }
+
+/* メニュー */
+nav { background-color: var(--navy); padding: 0 10px 10px; border-bottom: 4px solid var(--red); }
+.menu { display: flex; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.menu li { flex: 1 1 0; display: flex; }
+.menu a {
+  flex: 1; display: flex; align-items: center; justify-content: center; text-align: center;
+  padding: 6px 8px; border-radius: 10px; background-color: var(--navy-deep);
+  color: #fff; text-decoration: none; font-weight: 700; line-height: 1.3;
+}
+.menu a:hover { background-color: var(--blue); }
+.menu a.current { background-color: var(--red); }
+
+/* 本文 */
+main { max-width: 900px; margin: 0 auto; padding: 0 20px 40px; }
+section { padding: 28px 0; border-bottom: 1px solid #dde5ef; }
+section:last-child { border-bottom: none; }
+h1, h2 { font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; color: var(--navy); line-height: 1.4; }
+h1 { font-size: 1.9rem; margin: 0 0 16px; }
+h2 { font-size: 1.4rem; margin: 0 0 14px; border-left: 6px solid var(--red); padding-left: 12px; }
+
+/* トップの帯：紺に、ポスターの筆の青を斜めに */
+.banner {
+  margin: 0 -20px; padding: 48px 28px; border-bottom: none;
+  background:
+    linear-gradient(160deg, transparent 0 58%, rgba(10,95,184,.85) 58% 66%, transparent 66% 100%),
+    var(--navy);
+  color: #fff;
+}
+.banner h1 { color: #fff; font-size: clamp(1.8rem, 5vw, 2.8rem); }
+.banner p { max-width: 36em; }
+
+.cta-button {
+  display: inline-block; margin-top: 12px; padding: 12px 26px; border-radius: 30px;
+  background: var(--red); color: #fff; font-weight: 700; text-decoration: none;
+}
+.cta-button:hover { background: var(--red-dark); }
+
+.news { list-style: none; padding: 0; margin: 0; }
+.news li { background: var(--mist); border-left: 4px solid var(--red); padding: 10px 14px; margin-bottom: 8px; border-radius: 4px; }
+
+.tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.tags li { background: var(--mist); padding: 6px 14px; border-radius: 20px; font-weight: 700; color: var(--navy); }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 16px; }
+.card { background: #fff; border: 1px solid #dde5ef; border-top: 4px solid var(--navy); border-radius: 8px; padding: 18px; }
+.card h3 { margin: 0 0 6px; color: var(--navy); font-size: 1.1rem; }
+.card p { margin: 0; }
+
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { padding: 12px 14px; border-bottom: 1px solid #dde5ef; text-align: left; vertical-align: top; }
+th { width: 9em; background: var(--navy); color: #fff; border-bottom-color: #fff; }
+.price { font-size: 1.6rem; font-weight: 900; color: var(--red); }
+
+.flow { list-style: none; counter-reset: s; padding: 0; margin: 0; display: grid; gap: 10px; }
+.flow li { counter-increment: s; background: var(--mist); border-radius: 8px; padding: 12px 14px 12px 56px; position: relative; }
+.flow li::before {
+  content: counter(s); position: absolute; left: 14px; top: 12px; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--red); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center;
+}
+.notice { background: #fff3a8; padding: 10px 14px; border-radius: 6px; }
+
+footer { background: var(--navy); color: #c8d6e6; text-align: center; font-size: .85rem; padding: 20px; border-top: 4px solid var(--red); }
+
+/* 道場の想い */
+.lead { font-size: 1.15rem; font-weight: 700; color: var(--navy); }
+.card .kanji {
+  display: inline-flex; align-items: center; justify-content: center; width: 2em; height: 2em; margin-right: .5em;
+  border-radius: 50%; background: var(--red); color: #fff; font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+}
+.pdca { list-style: none; padding: 0; margin: 16px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.pdca li { background: #fff; border: 1px solid #dde5ef; border-top: 5px solid var(--navy); border-radius: 6px; padding: 14px; }
+.pdca li:nth-child(2) { border-top-color: var(--red); }
+.pdca li:nth-child(3) { border-top-color: var(--blue); }
+.pdca li:nth-child(4) { border-top-color: var(--ink); }
+.pdca b { display: block; color: var(--navy); margin-bottom: 4px; }
+.pdca small { color: #555; }
+
+/* スマホ */
+@media (max-width: 640px) {
+  .header { padding: 10px 14px; }
+  .menu { flex-wrap: wrap; }
+  .menu li { flex: 1 1 30%; }
+  .menu a { font-size: .85rem; padding: 6px 4px; }
+  th { width: 6.5em; }
+  .banner { padding: 32px 20px; }
+}
